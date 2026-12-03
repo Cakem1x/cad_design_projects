@@ -65,6 +65,11 @@ lamp-check *args:
     python3 fabrication/tools/dxf_check.py {{lamp}} "${files[@]}" "${flags[@]}" || { r=$?; (( r > rc )) && rc=$r; }
     exit $rc
 
+# platonic_lampshades: SVG cut files from the checked laser DXFs (cad/dodecahedron/svg/, black stroke). Args: --provider, file.dxf
+[group('platonic_lampshades')]
+lamp-svg *args:
+    python3 fabrication/tools/dxf_to_svg.py {{lamp}} {{args}}
+
 # platonic_lampshades: design claims (claims.toml): runs the headless ones, lists the app and manual ones
 [group('platonic_lampshades')]
 lamp-claims *ids:

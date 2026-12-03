@@ -13,6 +13,7 @@ __pycache__/
 *.step
 *.stp
 *.dxf
+*/cad/**/svg/
 
 # SolidCraft files
 .~*.lock

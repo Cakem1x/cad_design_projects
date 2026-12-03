@@ -18,3 +18,5 @@ Start Claude Code from the repository root. The server resolves the paths relati
 | `dodecahedron/` | `joint_test.sc`: wooden joint test, 2 plates and 2 cross-section keys (see `../docs/joinery.md`) | `joint_test_x1.dxf` (from `../tools/joint_keys.py`) |
 
 Export the DXFs with `sketch.export_dxf {"sketch": ..., "path": ..., "layers": "roles"}`: outline on layer `OUTLINE`, holes on layer `CUT`. With the app connected (mode `app`), give an absolute path: the app refuses a relative one. After each export the Claude Code hook runs `dxf_check.py` on the file; run `just lamp-check` for all files.
+
+SVG cut files: run `just lamp-svg` after `just lamp-check`. It converts each OK laser DXF of the BOM to `dodecahedron/svg/<name>.svg`: one path per contour, no fill, hairline stroke (0.01 mm) in black `#000000`, scale 1:1 in mm, 1 mm margin. It reads each SVG back and compares its segments with the DXF. Assign the cut operation to black on upload: by default cutcraft reads black as area engraving and formulor as raster engraving. `--provider cutcraft|formulor` writes the provider's cut colour to `dodecahedron/svg/<provider>/`.
